@@ -44,6 +44,16 @@ public class JavadocMethodCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testTabColumns() throws Exception {
+        final String[] expected = {
+            "15:8: " + getCheckMessage(MSG_DUPLICATE_TAG, "@param"),
+            "21:12: " + getCheckMessage(MSG_DUPLICATE_TAG, "@return"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodTabColumns.java"), expected);
+    }
+
+    @Test
     public void testGetAcceptableTokens() {
         final JavadocMethodCheck javadocMethodCheck = new JavadocMethodCheck();
 
@@ -536,8 +546,8 @@ public class JavadocMethodCheckTest extends AbstractModuleTestSupport {
         final String msgExpectedTagCustom = "Expected @param tag for 'a' :)";
         final String[] expected = {
             "22: " + msgReturnExpectedCustom,
-            "26:9: " + msgUnusedTagCustom,
-            "33:22: " + msgExpectedTagCustom,
+            "27:9: " + msgUnusedTagCustom,
+            "34:22: " + msgExpectedTagCustom,
         };
 
         verifyWithInlineConfigParser(
@@ -681,6 +691,85 @@ public class JavadocMethodCheckTest extends AbstractModuleTestSupport {
         assertWithMessage("Message must include token name")
             .that(exc.getMessage())
             .contains("EQUALS");
+    }
+
+    @Test
+    public void testCompactSourceFileDefault() throws Exception {
+        final String[] expected = {
+            "37:21: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "value"),
+            "41: " + getCheckMessage(MSG_RETURN_EXPECTED),
+            "46:9: " + getCheckMessage(MSG_UNUSED_TAG, "@param", "other"),
+            "51:16: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "size"),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputJavadocMethodCompactSourceFileDefault.java"),
+                expected);
+    }
+
+    @Test
+    public void testCompactSourceFileAllowMissing() throws Exception {
+        final String[] expected = {
+            "38:9: " + getCheckMessage(MSG_UNUSED_TAG, "@param", "other"),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "compact/InputJavadocMethodCompactSourceFileAllowMissing.java"),
+                expected);
+    }
+
+    @Test
+    public void testCompactSourceFileThrows() throws Exception {
+        final String[] expected = {
+            "34:19: " + getCheckMessage(MSG_EXPECTED_TAG, "@throws", "Error"),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputJavadocMethodCompactSourceFileThrows.java"),
+                expected);
+    }
+
+    @Test
+    public void testNoJavadocOnlyPrivateScopePackage() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodNoJavadocOnlyPrivateScopePackage.java"), expected);
+    }
+
+    @Test
+    public void testNoJavadocProtectedScopePackage() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodNoJavadocProtectedScopePackage.java"), expected);
+    }
+
+    @Test
+    public void testPackageClass() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodPackageClass.java"), expected);
+    }
+
+    @Test
+    public void testPackageClass2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodPackageClass2.java"), expected);
+    }
+
+    @Test
+    public void testRelaxedJavadocOne() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodProtectedScopeJavadocOne.java"), expected);
+    }
+
+    @Test
+    public void testTags1Two() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodTags1Two.java"), expected);
     }
 
 }

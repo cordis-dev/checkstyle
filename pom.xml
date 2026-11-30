@@ -12,7 +12,7 @@
 
   <groupId>com.puppycrawl.tools</groupId>
   <artifactId>checkstyle</artifactId>
-  <version>14.4.1-SNAPSHOT</version>
+  <version>14.5.1-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>checkstyle</name>
@@ -198,7 +198,7 @@
   </issueManagement>
 
   <properties>
-    <project.build.outputTimestamp>${maven.build.timestamp}</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-11-06T05:26:46Z</project.build.outputTimestamp>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <surefire.options />
     <projectVersion>${project.version}</projectVersion>
@@ -217,13 +217,13 @@
     <sevntu-checkstyle-check.checkstyle.version>
       14.0.0
     </sevntu-checkstyle-check.checkstyle.version>
-    <versions.plugin.version>2.23.0</versions.plugin.version>
+    <versions.plugin.version>2.25.2</versions.plugin.version>
     <compiler.plugin.version>3.16.0</compiler.plugin.version>
     <checkstyle.skipCompileInputResources>false</checkstyle.skipCompileInputResources>
     <checkstyle.openrewrite.version>1.0.0</checkstyle.openrewrite.version>
     <java.version>21</java.version>
     <maven.compiler.release>${java.version}</maven.compiler.release>
-    <pitest.plugin.version>1.30.1</pitest.plugin.version>
+    <pitest.plugin.version>1.30.2</pitest.plugin.version>
     <pitest.plugin.timeout.factor>10</pitest.plugin.timeout.factor>
     <pitest.plugin.output.formats>HTML,XML</pitest.plugin.output.formats>
     <pitest.plugin.timeout.constant>50000</pitest.plugin.timeout.constant>
@@ -234,8 +234,8 @@
     <junit.version>6.1.3</junit.version>
     <forbiddenapis.version>3.11</forbiddenapis.version>
     <json-schema-validator.version>1.2.0</json-schema-validator.version>
-    <checkerframework.version>4.3.1</checkerframework.version>
-    <error-prone.version>2.51.0</error-prone.version>
+    <checkerframework.version>4.4.0</checkerframework.version>
+    <error-prone.version>2.52.0</error-prone.version>
     <error-prone-support.version>0.30.0</error-prone-support.version>
     <error-prone.configuration-args>
       -Xep:AmbiguousJsonCreator:ERROR
@@ -331,13 +331,13 @@
       <dependency>
         <groupId>net.bytebuddy</groupId>
         <artifactId>byte-buddy</artifactId>
-        <version>1.18.16</version>
+        <version>1.18.17</version>
         <scope>test</scope>
       </dependency>
       <dependency>
         <groupId>net.bytebuddy</groupId>
         <artifactId>byte-buddy-agent</artifactId>
-        <version>1.18.16</version>
+        <version>1.18.17</version>
         <scope>test</scope>
       </dependency>
     </dependencies>
@@ -351,7 +351,7 @@
     <dependency>
       <groupId>org.apache.commons</groupId>
       <artifactId>commons-lang3</artifactId>
-      <version>3.21.0</version>
+      <version>3.22.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -378,7 +378,7 @@
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
-      <version>33.7.2-jre</version>
+      <version>33.8.0-jre</version>
       <exclusions>
         <exclusion>
           <groupId>org.checkerframework</groupId>
@@ -454,7 +454,7 @@
     <dependency>
       <groupId>org.eclipse.jgit</groupId>
       <artifactId>org.eclipse.jgit</artifactId>
-      <version>7.8.0.202609011348-r</version>
+      <version>7.8.1.202611041320-r</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -543,7 +543,7 @@
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>exec-maven-plugin</artifactId>
-          <version>3.6.4</version>
+          <version>3.7.0</version>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
@@ -581,7 +581,7 @@
             <!-- javadoc switches to module mode (all output nested under a
                  "com.puppycrawl.tools.checkstyle/" directory) whenever module-info.java exists
                  under -sourcepath, which would break all existing apidocs links on the site and
-                 in the linkcheck config. Document a copy of the sources without the descriptor
+                 in the link check config. Document a copy of the sources without the descriptor
                  instead (see the copy-javadoc-sources execution of maven-resources-plugin) so
                  the published layout and URLs stay unchanged. -->
             <sourcepath>${project.build.directory}/javadoc-sources:${project.build.directory}/generated-sources/antlr</sourcepath>
@@ -623,7 +623,7 @@
         <plugin>
           <groupId>com.diffplug.spotless</groupId>
           <artifactId>spotless-maven-plugin</artifactId>
-          <version>3.10.4</version>
+          <version>3.12.0</version>
           <configuration>
             <java>
               <includes>
@@ -863,7 +863,6 @@
             </execution>
           </executions>
         </plugin>
-
       </plugins>
     </pluginManagement>
     <plugins>
@@ -907,7 +906,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>tidy-maven-plugin</artifactId>
-        <version>1.4.1</version>
+        <version>1.5.0</version>
         <executions>
           <execution>
             <id>validate</id>
@@ -1756,7 +1755,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
-        <version>3.6.2</version>
+        <version>3.8.0</version>
         <executions>
           <execution>
             <id>add-source</id>
@@ -2019,7 +2018,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>xml-maven-plugin</artifactId>
-        <version>1.2.2</version>
+        <version>1.4.0</version>
         <executions>
           <execution>
             <goals>
@@ -2030,6 +2029,7 @@
         </executions>
         <configuration>
           <catalogHandling>strict</catalogHandling>
+          <enableSchemaCaching>true</enableSchemaCaching>
           <!-- We need to exclude some files, so the default configuration is not suitable. -->
           <useDefaultFormatFileSet>false</useDefaultFormatFileSet>
           <formatFileSets>
@@ -2043,7 +2043,7 @@
               <excludes>
                 <!-- git -->
                 <exclude>.git/**</exclude>
-                <!-- hand crafted indentation  -->
+                <!-- handcrafted indentation  -->
                 <exclude>src/site/xdoc/**</exclude>
                 <!-- Temporary files -->
                 <exclude>target/**</exclude>
@@ -2065,6 +2065,8 @@
               <dir>config</dir>
               <excludes>
                 <exclude>archunit-store/**</exclude>
+                <exclude>check-unused-test-inputs-ignore.txt</exclude>
+                <exclude>checker-framework-suppressions/**</exclude>
                 <exclude>codenarc-rules.groovy.txt</exclude>
                 <exclude>google-java-format/**</exclude>
                 <exclude>intellij-idea-inspections.properties</exclude>
@@ -2087,6 +2089,14 @@
                 <exclude>spotless/licence.header</exclude>
                 <exclude>yamllint.yaml</exclude>
               </excludes>
+            </validationSet>
+            <validationSet>
+              <validating>true</validating>
+              <dir>config/checker-framework-suppressions</dir>
+              <includes>
+                <include>**/*.xml</include>
+              </includes>
+              <systemId>config/checker-framework-suppressions.xsd</systemId>
             </validationSet>
             <validationSet>
               <validating>true</validating>
@@ -2419,7 +2429,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>taglist-maven-plugin</artifactId>
-        <version>3.2.3</version>
+        <version>3.3.0</version>
         <configuration>
           <excludes>**/*/checks/TodoCommentCheck.java</excludes>
           <tagListOptions>
@@ -2474,7 +2484,6 @@
           </reportSet>
         </reportSets>
       </plugin>
-
     </plugins>
   </reporting>
 
@@ -4349,6 +4358,7 @@
                 <param>com.puppycrawl.tools.checkstyle.checks.modifier.*</param>
               </targetTests>
               <avoidCallsTo>
+                <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil</avoidCallsTo>
                 <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.NullUtil</avoidCallsTo>
               </avoidCallsTo>
               <excludedTestClasses>
@@ -5282,6 +5292,7 @@
                 <param>com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheckTest</param>
                 <param>com.puppycrawl.tools.checkstyle.filters.SuppressWithPlainTextCommentFilterTest</param>
                 <param>com.puppycrawl.tools.checkstyle.checks.whitespace.FileTabCharacterCheckTest</param>
+                <param>com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAfterCheckTest</param>
                 <param>com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheckTest</param>
                 <param>com.puppycrawl.tools.checkstyle.checks.modifier.InterfaceMemberImpliedModifierCheckTest</param>
               </targetTests>
@@ -5292,6 +5303,8 @@
                 <param>*.Input*</param>
               </excludedTestClasses>
               <excludedMethods>
+                <!-- Defensive copying: https://github.com/hcoles/pitest/issues/1462 -->
+                <param>copyOfArray</param>
                 <!-- destroy method was added in case module had to free up resources
                 before ending, but currently it does ThreadLocal cleanup,
                 to satisfy sonar violation. But right now checkstyle is not multi threading tool.

@@ -350,6 +350,37 @@ no-error-pmd)
   removeFolderWithProtectedFiles pmd
   ;;
 
+no-error-configurate)
+  CS_POM_VERSION="$(getPomVersion)" \
+    || { echo "Failed to get Checkstyle POM version."; exit 1; }
+  echo "CS_version: ${CS_POM_VERSION}"
+  ./mvnw -e --no-transfer-progress clean install -DskipTests -Pno-validations
+  echo "Checkout target sources ..."
+  # until https://github.com/SpongePowered/Configurate/pull/631
+  checkout_from "https://github.com/muntasir-396/Configurate.git"
+  cd .ci-temp/Configurate
+  git fetch --depth 1 origin update-checkstyle-14:update-checkstyle-14
+  git checkout update-checkstyle-14
+  cat >> customConfig.gradle << 'EOF'
+allprojects {
+    tasks.withType(Checkstyle).configureEach {
+        javaLauncher = javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+}
+EOF
+  ./gradlew --no-daemon --no-parallel --max-workers=1 \
+    -Dorg.gradle.parallel=false \
+    -Dorg.gradle.workers.max=1 \
+    -Dorg.gradle.daemon=false \
+    -I customConfig.gradle \
+    -Dorg.gradle.jvmargs="-Xmx1g -XX:MaxMetaspaceSize=384m" \
+    -PcheckstyleVersion="${CS_POM_VERSION}" checkstyleMain checkstyleTest
+  cd ../
+  removeFolderWithProtectedFiles Configurate
+  ;;
+
 no-error-hazelcast)
   CS_POM_VERSION="$(getPomVersion)" \
     || { echo "Failed to get Checkstyle POM version."; exit 1; }
@@ -440,6 +471,14 @@ no-error-xwiki)
     install -Dmaven.test.skip -Dcheckstyle.version="${CS_POM_VERSION}"
   mvn -e --no-transfer-progress \
     -f xwiki-commons-tools/xwiki-commons-tool-webjar-node-handlers/pom.xml \
+    install -Dmaven.test.skip -Dcheckstyle.version="${CS_POM_VERSION}"
+  # xwiki-commons-tool-xar-plugin depends on xwiki-commons-tool-spoon-checks:${project.version}
+  # install the spoon parent POM first, so that spoon-checks' descriptor can be read
+  mvn -e --no-transfer-progress -N \
+    -f xwiki-commons-tools/xwiki-commons-tool-spoon/pom.xml \
+    install -Dcheckstyle.version="${CS_POM_VERSION}"
+  mvn -e --no-transfer-progress \
+    -f xwiki-commons-tools/xwiki-commons-tool-spoon/xwiki-commons-tool-spoon-checks/pom.xml \
     install -Dmaven.test.skip -Dcheckstyle.version="${CS_POM_VERSION}"
   mvn -e --no-transfer-progress -f xwiki-commons-tools/xwiki-commons-tool-xar/pom.xml \
     install -Dmaven.test.skip -Dcheckstyle.version="${CS_POM_VERSION}"
@@ -976,7 +1015,7 @@ jdeprscan)
   mkdir -p .ci-temp
   jdeprscan --class-path "$(cat target/classpath.txt)" --release 25 \
         target/classes target/test-classes > .ci-temp/jdeprscan.log 2>&1 || true
-  if grep -qvE '(^Directory)|(^$)' .ci-temp/jdeprscan.log ; then
+  if grep -qvE '(^Directory)|(^$)|(^Picked up JAVA_TOOL_OPTIONS)' .ci-temp/jdeprscan.log ; then
     cat .ci-temp/jdeprscan.log
     echo "jdeprscan reported deprecated API usage or errors."
     exit 1
@@ -1615,6 +1654,7 @@ git-check-pitest-suppressions)
   fi
   ;;
 
+
 git-check-pull-number)
   PR_NUMBER=${CIRCLE_PULL_REQUEST##*/}
   echo "PR_NUMBER=${PR_NUMBER}"
@@ -1632,6 +1672,20 @@ git-check-pull-number)
       fi
     fi
   done
+  ;;
+
+git-changed-check)
+  # Prints the name of the first Check changed in the latest commit.
+  # Checks are detected from the file paths in the diff stat, they are
+  # the files named *Check.java. Used by the regression report workflow
+  # to resolve the "generate report for changed check" trigger.
+  DIFF_STAT=$(git diff --stat HEAD~1)
+  CHANGED_CHECK=$(printf '%s\n' "$DIFF_STAT" | grep -o '[A-Za-z0-9]*Check\.java' | head -1)
+  if [ -z "$CHANGED_CHECK" ]; then
+    echo "Error: no Check.java file found in the diff of the latest commit." >&2
+    exit 1
+  fi
+  echo "${CHANGED_CHECK%.java}"
   ;;
 
 jacoco)
@@ -1698,6 +1752,49 @@ check-wildcards-on-pitest-target-classes)
     echo "$CLASSES_NO_WILDCARD"
   fi
   exit "$CLASSES_NO_WILDCARD_COUNT"
+  ;;
+
+check-unused-test-inputs)
+  IGNORE_LIST_FILE="config/check-unused-test-inputs-ignore.txt"
+  TEMP_DIR=".ci-temp/check-unused-test-inputs"
+  mkdir -p "$TEMP_DIR"
+
+  # Collect all Input class names referenced in test java files and configs
+  find src/test/java src/it/java config -type f ! -name "*.jar" ! -name "*.class" \
+    -exec grep -hoE "Input[A-Za-z0-9_]+" {} + | sort -u > "$TEMP_DIR/referenced-inputs.txt"
+
+  # Read ignore list, stripping comments and empty lines
+  grep -v -E "^\s*(#|$)" "$IGNORE_LIST_FILE" | sort -u > "$TEMP_DIR/ignored-inputs.txt"
+
+  # Merge referenced inputs and ignored inputs into allowed list
+  cat "$TEMP_DIR/referenced-inputs.txt" "$TEMP_DIR/ignored-inputs.txt" | sort -u \
+    > "$TEMP_DIR/allowed-inputs.txt"
+
+  # Collect all existing Input*.java files
+  find src/test/resources src/test/resources-noncompilable src/it/resources \
+    -type f -name "Input*.java" | sort > "$TEMP_DIR/all-input-files.txt"
+
+  # Extract base class names
+  sed 's#.*/##; s/\.java$//' "$TEMP_DIR/all-input-files.txt" | sort -u \
+    > "$TEMP_DIR/all-input-names.txt"
+
+  # Find unreferenced inputs that are not in the ignore list
+  comm -23 "$TEMP_DIR/all-input-names.txt" "$TEMP_DIR/allowed-inputs.txt" \
+    > "$TEMP_DIR/unreferenced-inputs.txt"
+
+  UNREFERENCED_COUNT=$(wc -l < "$TEMP_DIR/unreferenced-inputs.txt" | tr -d ' ')
+
+  if [ "$UNREFERENCED_COUNT" -gt 0 ]; then
+    echo "The following input files are not referenced by any test and not in $IGNORE_LIST_FILE:"
+    while IFS= read -r CLASSNAME; do
+      grep "/$CLASSNAME\.java" "$TEMP_DIR/all-input-files.txt" || echo "$CLASSNAME"
+    done < "$TEMP_DIR/unreferenced-inputs.txt"
+    echo ""
+    echo "All test input files must be referenced by tests or listed in $IGNORE_LIST_FILE."
+    exit 1
+  fi
+  rm -rf "$TEMP_DIR"
+  echo "All test input files are referenced by tests or listed in $IGNORE_LIST_FILE."
   ;;
 
 verify)

@@ -1224,6 +1224,17 @@
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
+    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/api/Violation.java</fileName>
+    <specifier>return</specifier>
+    <message>incompatible types in return.</message>
+    <lineContent>return Arrays.copyOf(array, length);</lineContent>
+    <details>
+      type of expression: T[ extends @Initialized @Nullable Object super @Initialized @Nullable Void] @Initialized @NonNull []
+      method return type: T[ extends @Initialized @Nullable Object super @Initialized @NonNull Void] @Initialized @NonNull []
+    </details>
+  </checkerFrameworkError>
+
+  <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/DescendantTokenCheck.java</fileName>
     <specifier>initialization.fields.uninitialized</specifier>
     <message>the constructor does not initialize fields: minimumMessage, maximumMessage</message>
@@ -2028,13 +2039,6 @@
     <specifier>dereference.of.nullable</specifier>
     <message>dereference of possibly-null reference container</message>
     <lineContent>for (DetailAST child = container.getFirstChild();</lineContent>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/ExceptionThrowShouldUseContextCheck.java</fileName>
-    <specifier>dereference.of.nullable</specifier>
-    <message>dereference of possibly-null reference ident</message>
-    <lineContent>contextVars.add(ident.getText());</lineContent>
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
@@ -3081,8 +3085,8 @@
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/RequireThisCheck.java</fileName>
     <specifier>argument</specifier>
-    <message>incompatible argument for parameter frame of RequireThisCheck.findFrame.</message>
-    <lineContent>frame = findFrame(frame, name, lookMode);</lineContent>
+    <message>incompatible argument for parameter frame of RequireThisCheck.findFrameIn.</message>
+    <lineContent>frame = findFrameIn(frame, name, lookMode);</lineContent>
     <details>
       found   : @Initialized @Nullable AbstractFrame
       required: @Initialized @NonNull AbstractFrame
@@ -3092,8 +3096,8 @@
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/RequireThisCheck.java</fileName>
     <specifier>argument</specifier>
-    <message>incompatible argument for parameter frame of RequireThisCheck.findFrame.</message>
-    <lineContent>return findFrame(current.peek(), name, lookMode);</lineContent>
+    <message>incompatible argument for parameter frame of RequireThisCheck.findFrameIn.</message>
+    <lineContent>return findFrameIn(current.peek(), name, lookMode);</lineContent>
     <details>
       found   : @Initialized @Nullable AbstractFrame
       required: @Initialized @NonNull AbstractFrame
@@ -6799,6 +6803,20 @@
 
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/modifier/ModifierOrderCheck.java</fileName>
+    <specifier>not.interned</specifier>
+    <message>attempting to use a non-@Interned comparison operand</message>
+    <lineContent>if (modifiersOrder == JLS_ORDER) {</lineContent>
+  </checkerFrameworkError>
+
+  <checkerFrameworkError unstable="false">
+    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/modifier/ModifierOrderCheck.java</fileName>
+    <specifier>not.interned</specifier>
+    <message>attempting to use a non-@Interned comparison operand</message>
+    <lineContent>if (modifiersOrder == JLS_ORDER) {</lineContent>
+  </checkerFrameworkError>
+
+  <checkerFrameworkError unstable="false">
+    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/modifier/ModifierOrderCheck.java</fileName>
     <specifier>return</specifier>
     <message>incompatible types in return.</message>
     <lineContent>return offendingModifier;</lineContent>
@@ -8540,7 +8558,7 @@
     <message>Could not infer type arguments for Stream.map</message>
     <lineContent>.map(ElementNode::getUnderlyingNode)</lineContent>
     <details>
-      unsatisfiable constraint: @Initialized @PolyNull ElementNode &lt;: @Initialized @NonNull ElementNode
+      unsatisfiable constraint: @Initialized @PolyNull ElementNode -&gt; @Initialized @NonNull ElementNode
       ElementNode::getUnderlyingNode -&gt; inference type: java.util.function.Function&lt;? super com.puppycrawl.tools.checkstyle.xpath.ElementNode,? extends R&gt;
       From: Argument constraint
     </details>
@@ -9226,7 +9244,7 @@
     <message>Could not infer type arguments for Stream.map</message>
     <lineContent>.map(elementType::cast)</lineContent>
     <details>
-      unsatisfiable constraint: S extends @Initialized @Nullable Object &lt;: @Initialized @PolyNull Object
+      unsatisfiable constraint: S extends @Initialized @Nullable Object -&gt; @Initialized @PolyNull Object
       elementType::cast -&gt; inference type: java.util.function.Function&lt;? super S,? extends R&gt;
       From: Argument constraint
     </details>

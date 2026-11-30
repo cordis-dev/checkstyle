@@ -104,6 +104,8 @@
       <property name="orderByIncreasingParameterCount" value="true"/>
     </module>
 
+    <module name="ExpressionOverBlockLambda"/>
+
     <!-- §3.12: Expression lambda body length check based on OpenJDK style guide -->
     <module name="LambdaBodyLength"/>
     <module name="NoLineWrap">
@@ -183,25 +185,25 @@
       <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
     </module>
     <module name="LocalVariableName">
-      <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+      <property name="format" value="^([a-z][a-zA-Z0-9]*|_)$"/>
     </module>
     <module name="LocalFinalVariableName">
-      <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+      <property name="format" value="^([a-z][a-zA-Z0-9]*|_)$"/>
     </module>
     <module name="ParameterName">
       <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
     </module>
     <module name="LambdaParameterName">
-      <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+      <property name="format" value="^([a-z][a-zA-Z0-9]*|_)$"/>
     </module>
     <module name="PatternVariableName">
-      <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+      <property name="format" value="^([a-z][a-zA-Z0-9]*|_)$"/>
     </module>
     <module name="RecordComponentName">
       <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
     </module>
     <module name="CatchParameterName">
-      <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+      <property name="format" value="^([a-z][a-zA-Z0-9]*|_)$"/>
     </module>
 
     <module name="ClassTypeParameterName">

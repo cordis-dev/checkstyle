@@ -115,10 +115,10 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "49:15: " + getWarningMessage("AbstractINNERSClass", expectedCapitalCount),
             "55:15: " + getWarningMessage("WellNamedFACTORY", expectedCapitalCount),
             "57:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
-            "86:16: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "93:23: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "100:22: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "107:29: " + getWarningMessage("VALUELONG", expectedCapitalCount),
+            "86:16: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "93:23: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "100:22: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "107:29: " + getWarningMessage("PARAMETER", expectedCapitalCount),
         };
 
         verifyWithInlineConfigParser(
@@ -176,7 +176,7 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "58:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "79:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "82:28: " + getWarningMessage("s2erialNUMBER",
+            "82:28: " + getWarningMessage("serial2NUMBER",
                     expectedCapitalCount), // no ignore for static
         };
 
@@ -197,7 +197,7 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "79:20: "
                 + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
             "81:26: "
-                + getWarningMessage("s1erialNUMBER", expectedCapitalCount), // no ignore for final
+                + getWarningMessage("serial1NUMBER", expectedCapitalCount), // no ignore for final
         };
 
         verifyWithInlineConfigParser(
@@ -216,9 +216,9 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "58:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "79:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "81:26: " + getWarningMessage("s1erialNUMBER",
+            "81:26: " + getWarningMessage("serial1NUMBER",
                     expectedCapitalCount), // no ignore for final
-            "83:28: " + getWarningMessage("s2erialNUMBER",
+            "83:28: " + getWarningMessage("serial2NUMBER",
                     expectedCapitalCount), // no ignore for static
         };
 
@@ -239,15 +239,15 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "72:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
             "76:34: " // no ignore for static final
-                    + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
+                    + getWarningMessage("serial3NUMBER", expectedCapitalCount),
             "81:16: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "86:23: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "91:22: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "96:29: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
         };
 
         verifyWithInlineConfigParser(
@@ -261,10 +261,10 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
         final int expectedCapitalCount = 5;
 
         final String[] expected = {
-            "29:16: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "34:23: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "39:22: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "44:29: " + getWarningMessage("VALUELONG", expectedCapitalCount),
+            "29:16: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "34:23: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "39:22: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "44:29: " + getWarningMessage("PARAMETER", expectedCapitalCount),
             "48:17: " + getWarningMessage("InnerClassOneVIOLATION", expectedCapitalCount),
             "53:18: " + getWarningMessage("InnerClassTwoVIOLATION", expectedCapitalCount),
             "58:24: " + getWarningMessage("InnerClassThreeVIOLATION", expectedCapitalCount),
@@ -286,18 +286,18 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "52:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "72:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "75:28: " + getWarningMessage("s2erialNUMBER",
+            "75:28: " + getWarningMessage("serial2NUMBER",
                     expectedCapitalCount), // no ignore for static
             "77:34: " // no ignore for static final
-                    + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
+                    + getWarningMessage("serial3NUMBER", expectedCapitalCount),
             "82:16: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "87:23: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "92:22: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "98:29: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
         };
 
         verifyWithInlineConfigParser(
@@ -317,18 +317,18 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "53:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "73:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "75:26: " + getWarningMessage("s1erialNUMBER",
+            "75:26: " + getWarningMessage("serial1NUMBER",
                     expectedCapitalCount), // no ignore for final
             "78:34: " // no ignore for static final
-                    + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
+                    + getWarningMessage("serial3NUMBER", expectedCapitalCount),
             "83:16: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "88:23: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "93:22: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
             "98:29: "
-                    + getWarningMessage("VALUELONG", expectedCapitalCount),
+                    + getWarningMessage("PARAMETER", expectedCapitalCount),
         };
 
         verifyWithInlineConfigParser(
@@ -383,13 +383,13 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "70:7: " + getWarningMessage("DOWN", expectedCapitalCount),
             "78:16: " + getWarningMessage("NonAAAAbstractClassName26", expectedCapitalCount),
             "80:16: " + getWarningMessage("serialNUMBER", expectedCapitalCount),
-            "82:22: " + getWarningMessage("s1erialNUMBER", expectedCapitalCount),
-            "84:24: " + getWarningMessage("s2erialNUMBER", expectedCapitalCount),
-            "86:30: " + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
-            "91:12: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "96:19: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "101:18: " + getWarningMessage("VALUELONG", expectedCapitalCount),
-            "106:25: " + getWarningMessage("VALUELONG", expectedCapitalCount),
+            "82:22: " + getWarningMessage("serial1NUMBER", expectedCapitalCount),
+            "84:24: " + getWarningMessage("serial2NUMBER", expectedCapitalCount),
+            "86:30: " + getWarningMessage("serial3NUMBER", expectedCapitalCount),
+            "91:12: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "96:19: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "101:18: " + getWarningMessage("PARAMETER", expectedCapitalCount),
+            "106:25: " + getWarningMessage("PARAMETER", expectedCapitalCount),
             "110:7: " + getWarningMessage("FIleNameFormatException6", expectedCapitalCount),
             "112:31: " + getWarningMessage("serialVersionUID", expectedCapitalCount),
         };
@@ -570,6 +570,138 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
         verifyWithInlineConfigParser(
                 getNonCompilablePath(
                         "InputAbbreviationAsWordInNameCompactSourceFile.java"), expected);
+    }
+
+    @Test
+    public void testAbbreviationAsWordInNameCompactSourceFileDefault() throws Exception {
+        final int expectedCapitalCount = 4;
+
+        final String[] expected = {
+            "19:5: " + getWarningMessage("useHTTPSConnection", expectedCapitalCount),
+            "25:9: " + getWarningMessage("localHTTPSConnection", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/"
+                        + "InputAbbreviationAsWordInNameCompactSourceFileDefault.java"),
+                expected);
+    }
+
+    @Test
+    public void testAbbreviationAsWordInNameCompactSourceFileProperties1() throws Exception {
+        final int expectedCapitalCount = 2;
+
+        final String[] expected = {
+            "21:5: " + getWarningMessage("useXMLParser", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/"
+                        + "InputAbbreviationAsWordInNameCompactSourceFileProperties1.java"),
+                expected);
+    }
+
+    @Test
+    public void testAbbreviationAsWordInNameCompactSourceFileProperties2() throws Exception {
+        final int expectedCapitalCount = 4;
+
+        final String[] expected = {
+            "19:11: " + getWarningMessage("myHTTPSField", expectedCapitalCount),
+            "22:12: " + getWarningMessage("myHTTPSOther", expectedCapitalCount),
+            "25:18: " + getWarningMessage("myHTTPSThird", expectedCapitalCount),
+            "29:10: " + getWarningMessage("myHTTPSMethod", expectedCapitalCount),
+            "35:17: " + getWarningMessage("myHTTPSMethod", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/"
+                        + "InputAbbreviationAsWordInNameCompactSourceFileProperties2.java"),
+                expected);
+    }
+
+    @Test
+    public void testDefaultPart2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameTypePart2.java"), expected);
+    }
+
+    @Test
+    public void testTypeNamesForThreePermittedCapitalLettersPart2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameType2Part2.java"), expected);
+    }
+
+    @Test
+    public void testTypeNamesForFourPermittedCapitalLettersPart2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameType3Part2.java"), expected);
+    }
+
+    @Test
+    public void testTypeNamesForFivePermittedCapitalLettersPart2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameType4Part2.java"), expected);
+    }
+
+    @Test
+    public void testTypeAndVariablesAndMethodNamesPart2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameType5Part2.java"), expected);
+    }
+
+    @Test
+    public void testTypeAndVariablesAndMethodNamesWithIgnoresFinalPart2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameIgnoreFinalPart2.java"), expected);
+    }
+
+    @Test
+    public void testTypeAndVariablesAndMethodNamesWithIgnoresStaticPart2() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameIgnoreStaticPart2.java"), expected);
+    }
+
+    @Test
+    public void testTypeAndVariablesAndMethodNamesWithIgnoresStaticFinalPart2()
+            throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameIgnoreStaticFinalPart2.java"), expected);
+    }
+
+    @Test
+    public void testTypeAndVariablesAndMethodNamesWithIgnoresFinalKeepStaticFinalPart2()
+            throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameIgnoreFinalKeepStaticFinalPart2.java"),
+                expected);
+    }
+
+    @Test
+    public void testTypeAndVariablesAndMethodNamesWithIgnoresStaticKeepStaticFinalPart2()
+            throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameIgnoreStaticKeepStaticFinalPart2.java"),
+                expected);
     }
 
 }

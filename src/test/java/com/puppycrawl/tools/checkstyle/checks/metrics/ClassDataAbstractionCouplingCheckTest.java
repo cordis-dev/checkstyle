@@ -123,14 +123,9 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
 
     @Test
     public void testExcludedPackageCommonPackagesAllIgnored() throws Exception {
-        final String[] expected = {
-            "29:1: " + getCheckMessage(MSG_KEY, 1, 0, "[StrTokenizer]"),
-            "33:5: " + getCheckMessage(MSG_KEY, 1, 0, "[BasicThreadFactory.Builder]"),
-            "40:1: " + getCheckMessage(MSG_KEY, 1, 0, "[BasicThreadFactory.Builder]"),
-        };
-
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
-                getPath("InputClassDataAbstractionCouplingExcludedPackagesDirectPackages.java"),
+                getPath("InputClassDataAbstractionCouplingExcludedPackagesAllIgnored.java"),
                 expected);
     }
 
@@ -205,6 +200,29 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
         };
         verifyWithInlineConfigParser(
                 getPath("InputClassDataAbstractionCoupling5.java"), expected);
+    }
+
+    @Test
+    public void testCompactSourceFileDefault() throws Exception {
+        final String[] expected = {
+            "45:1: " + getCheckMessage(MSG_KEY, 8, 7, "[ArrayDeque, BitSet, Hashtable,"
+                + " PriorityQueue, Properties, Random, Stack, Vector]"),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "compact/InputClassDataAbstractionCouplingCompactDefault.java"),
+                expected);
+    }
+
+    @Test
+    public void testCompactSourceFileProperties() throws Exception {
+        final String[] expected = {
+            "30:1: " + getCheckMessage(MSG_KEY, 2, 1, "[PriorityQueue, Properties]"),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "compact/InputClassDataAbstractionCouplingCompactProperties.java"),
+                expected);
     }
 
 }

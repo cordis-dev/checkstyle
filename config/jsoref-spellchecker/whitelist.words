@@ -5,7 +5,6 @@ abstractcheck
 abstractclassname
 abstractfileset
 abstractjavadoc
-abstractsemicolon
 ABx
 ACEM
 Acheckstyle
@@ -13,7 +12,6 @@ acm
 Aconfig
 actionlint
 addons
-adr
 AFBR
 AFilter
 allchecks
@@ -51,6 +49,7 @@ appveyor
 APRV
 Aqj
 archunit
+archunitverifymethod
 arity
 Arquillian
 arraybracketnowhitespace
@@ -66,7 +65,6 @@ ASTNo
 asttreestringprinter
 atclause
 atclauseorder
-ATest
 atid
 atlassian
 atn
@@ -97,7 +95,6 @@ awt
 azurewebsites
 Backquote
 backticks
-badpackage
 baeldung
 baratali
 Barowski
@@ -110,11 +107,9 @@ beanutils
 beforeexecutionexclusionfilefilter
 beginningcomments
 bestpractices
-bew
 bitbucket
 bjrke
 blankspaces
-Blic
 blockandinlinetags
 blockcomment
 blockcommentendposition
@@ -127,12 +122,10 @@ blogspot
 Bludov
 BNOT
 booleanexpressioncomplexity
-bothfiles
 Bpmn
 breadcrumbs
 BSR
 Bsubscribe
-BTest
 btn
 btnfrs
 buf
@@ -150,13 +143,10 @@ cacio
 caciocavallosilano
 calledmethods
 camelcase
-cas
 casegroup
 catchparametername
-cba
 CComments
 CDATA
-cde
 Cdi
 Cfg
 Cfml
@@ -226,7 +216,6 @@ commonutil
 Compat
 compilermsgs
 compoundstatements
-Comspace
 concat
 config
 configurationloader
@@ -238,13 +227,11 @@ Contextualizable
 contextualization
 contextualized
 Contextualizing
-courtlink
 covariantequals
 COVEREDRATIO
 cpp
 crlf
 cron
-crossplatform
 csoff
 cson
 css
@@ -298,7 +285,7 @@ defaultlabelpresence
 defaultlogger
 delims
 Denforcer
-DENORMALIZER
+denormalize
 Depedency
 dependabot
 deprecatedtag
@@ -405,7 +392,6 @@ eot
 equalsavoidnull
 equalshashcode
 equalsverifier
-erial
 ERRORLEVEL
 errorprone
 esac
@@ -414,7 +400,6 @@ esslingen
 etsy
 euo
 ev
-Evt
 exceptionoverrides
 exceptionstodocument
 exceptionthrowshouldusecontext
@@ -510,7 +495,6 @@ Fsun
 Ftl
 Ftools
 ftp
-ftpclient
 fullident
 fullname
 func
@@ -563,7 +547,6 @@ Gtk
 gui
 guieffect
 gwt
-gx
 gz
 hadoop
 hamcrest
@@ -574,7 +557,6 @@ hashtable
 hazelcast
 hbase
 hcoles
-Headerjava
 Hejl
 HEXCHARS
 hexliteralcase
@@ -591,7 +573,6 @@ htaccess
 htdocs
 html
 HTMLJS
-htmltags
 htmlunit
 http
 httpcomponents
@@ -602,13 +583,11 @@ iae
 IAOM
 ico
 icu
-Identation
 identifiernames
 Idref
 idx
 ietf
 ifstatements
-Igno
 IGNORETHIS
 igorminar
 Ilja
@@ -748,7 +727,6 @@ jira
 jitpack
 jkl
 JLabel
-Jlo
 jls
 JNDI
 JNullness
@@ -789,7 +767,6 @@ jvmargs
 jxr
 kailasam
 Kansara
-kazgroup
 kclee
 KDoc
 keyname
@@ -825,7 +802,6 @@ linkplain
 linksource
 linux
 Lisetskii
-Ljava
 lkuehne
 LNOT
 localctx
@@ -840,9 +816,6 @@ lowercased
 lparen
 lte
 lucene
-lui
-luiframework
-madbean
 magicnumber
 mailhost
 mailto
@@ -913,7 +886,6 @@ moradan
 mozilla
 MRELEASE
 mstudman
-multicharacter
 multifileregexpheader
 multiline
 multilinecommentleadingasteriskpresence
@@ -925,6 +897,7 @@ multipletags
 multiplevariabledeclarations
 Multiset
 multithreading
+muntasir
 musl
 mutableexception
 MVC
@@ -933,12 +906,9 @@ mvnrepository
 mvnw
 Mycheckstyle
 mycompany
-mycompanychecks
 mycustom
 mycustomtag
-myfile
 myname
-myproject
 Mysql
 mytag
 NAMEFILE
@@ -960,10 +930,8 @@ nestedtrydepth
 netbeans
 newdomain
 newlineatendoffile
-NEX
 Nfc
 NFF
-Nfo
 nformatter
 Niederhauser
 nikitasavinov
@@ -972,7 +940,6 @@ nlow
 NMTOKEN
 noarch
 noarraytrailingcomma
-noblank
 nobr
 nocausegetmessageinexceptionconstructor
 noclone
@@ -1003,14 +970,11 @@ nonlegacy
 nonnull
 nonrequiredjavadoc
 nonvalidating
-noparentfile
 NOPMD
 noreply
 noscript
 NOSONAR
 nospace
-Nothin
-notjava
 NOTNULL
 nowarn
 nowhitespaceafter
@@ -1022,7 +986,6 @@ npathcomplexity
 npe
 npm
 nrmancuso
-ntokens
 NTU
 nullcase
 nullcheck
@@ -1092,11 +1055,9 @@ packagename
 packagenamesloader
 packageobjectfactory
 packagestatement
-packge
 Pageflow
 Paikin
 Papaioannou
-paraception
 paramcounter
 parameterassignment
 parametername
@@ -1132,15 +1093,12 @@ pinentry
 pipefail
 PIPESTATUS
 pitest
-pkgextra
-pkx
 PLHM
 plugin
 Plychee
 PMB
 pmd
 pmdruleset
-PModel
 png
 Pno
 poetix
@@ -1157,7 +1115,6 @@ prettyprint
 printf
 println
 PRINTSTACKTRACE
-priva
 PRMC
 programpractice
 Proguard
@@ -1180,7 +1137,6 @@ qualitygates
 Qube
 quebra
 qw
-qwe
 QX
 rawtypes
 rb
@@ -1221,7 +1177,6 @@ reportyml
 requiredtags
 requireemptylinebeforeblocktaggroup
 requirethis
-Rescanning
 resourceleak
 rethrowing
 rethrown
@@ -1245,7 +1200,6 @@ romani
 romanivanovjr
 rparen
 rpmfind
-rq
 Rr
 Rsa
 rsh
@@ -1305,7 +1259,6 @@ Savinov
 saxonica
 sbe
 sbt
-scache
 Schneeberger
 scm
 scopeutil
@@ -1319,7 +1272,6 @@ Selkin
 semaphoreci
 semver
 separatorwrap
-SERIALVERSIONUID
 servlet
 severitymatchfilter
 sevntu
@@ -1333,7 +1285,6 @@ simplifybooleanexpression
 simplifybooleanreturn
 sincetag
 singleline
-singlelined
 singlelinejavadoc
 singlespaceseparator
 sitetoc
@@ -1350,7 +1301,6 @@ snyk
 socio
 Sohjiro
 solr
-someoneelse
 sonarcloud
 sonarqube
 sonarsource
@@ -1383,12 +1333,9 @@ staticvariablename
 stdin
 Stdlib
 stdout
-stemp
-stext
 sthref
 stmt
 streamapi
-streamreader
 strictfp
 stringliteralequality
 strkkk
@@ -1396,9 +1343,6 @@ STT
 Studman
 Styleable
 styleguide
-subdir
-subelements
-subext
 sublink
 subscope
 sudo
@@ -1425,7 +1369,6 @@ suppresswarningsholder
 suppresswithnearbycommentfilter
 suppresswithnearbytextfilter
 suppresswithplaintextcommentfilter
-suse
 svg
 switchstatements
 sxpath
@@ -1445,14 +1388,11 @@ td
 teamcity
 technotes
 temurin
-testattr
-Testik
 testmodules
 testname
 textblock
 textblockgooglestyleformatting
 tfij
-Tfo
 TFOOT
 Thauvin
 thead
@@ -1467,7 +1407,6 @@ Thymeleaf
 tidelift
 timeline
 timezone
-TKN
 tmp
 tngtech
 toc
@@ -1479,6 +1418,7 @@ tokentype
 tolist
 toml
 Toolbar
+Toolchains
 toolongpackagetotestcoveragegooglesjavastylerule
 TOSTRING
 Touchscreen
@@ -1496,7 +1436,6 @@ tstamp
 tt
 tta
 ttf
-Tvar
 tvf
 tw
 typebodypadding
@@ -1542,7 +1481,6 @@ unusedcatchparametershouldbeunnamed
 unusedimports
 unusedlambdaparametershouldbeunnamed
 unusedlocalvariable
-Unusedprivate
 unusedprivatefield
 unusedtryresourceshouldbeunnamed
 uppercased
@@ -1562,7 +1500,6 @@ UUID
 UWF
 uxxxx
 validator
-VALUELONG
 vararg
 variabledeclarationusagedistance
 Veach
@@ -1585,7 +1522,6 @@ Vuillamy
 Wadl
 Wakelock
 walkthrough
-Warni
 Weakento
 Webflow
 webjar
@@ -1606,10 +1542,8 @@ Wifi
 wiki
 wikipedia
 wiktionary
-withfile
 withgoogle
 wj
-wnd
 WOC
 woff
 wontfix
@@ -1674,7 +1608,6 @@ xsi
 xsl
 xslt
 xsltproc
-XSO
 xvf
 xwiki
 XXE
@@ -1695,6 +1628,5 @@ yq
 yyyy
 Zbbh
 Zeilenumbruch
-zf
 zh
 ZSH

@@ -46,8 +46,7 @@ import com.puppycrawl.tools.checkstyle.internal.utils.CheckUtil;
  * Enforces that every TreeWalker check has compact source file (JEP 512) test coverage.
  * A check is covered when a {@code compact/} input folder exists and its inline configs both
  * run the check once with all properties at their default values and, together, exercise every
- * settable property at a non-default value at least once. Not-yet-covered checks are listed in
- * {@link #SUPPRESSED_CHECKS} and skipped; removing a check from that set arms this test for it.
+ * settable property at a non-default value at least once.
  */
 public class AllChecksCompactSourceCoverageTest {
 
@@ -79,123 +78,22 @@ public class AllChecksCompactSourceCoverageTest {
         "violateExecutionOnNonTightHtml"
     );
 
-    /**
-     * Checks not yet covered by compact source inputs; skipped until a contributor adds their
-     * {@code compact/} folder and removes the entry. This set should shrink to empty and then
-     * be removed.
-     */
-    private static final Set<String> SUPPRESSED_CHECKS = Set.of(
-        "AbbreviationAsWordInNameCheck",
-        "AbstractClassNameCheck",
-        "AnnotationLocationCheck",
-        "AnnotationUseStyleCheck",
-        "AtclauseOrderCheck",
-        "ClassDataAbstractionCouplingCheck",
-        "ClassTypeParameterNameCheck",
-        "CommentsIndentationCheck",
-        "ConstantNameCheck",
-        "ConstructorsDeclarationGroupingCheck",
-        "CustomImportOrderCheck",
-        "DesignForExtensionCheck",
-        "ExplicitInitializationCheck",
-        "GoogleNonConstantFieldNameCheck",
-        "IllegalBlockTagCheck",
-        "IllegalIdentifierNameCheck",
-        "IllegalImportCheck",
-        "IllegalInstantiationCheck",
-        "IllegalSymbolCheck",
-        "IllegalThrowsCheck",
-        "IllegalTokenCheck",
-        "IllegalTokenTextCheck",
-        "ImportControlCheck",
-        "ImportOrderCheck",
-        "IndentationCheck",
-        "InterfaceIsTypeCheck",
-        "InterfaceMemberImpliedModifierCheck",
-        "InterfaceTypeParameterNameCheck",
-        "InvalidJavadocPositionCheck",
-        "JavaNCSSCheck",
-        "JavadocContentLocationCheck",
-        "JavadocLeadingAsteriskAlignCheck",
-        "JavadocLinkFirstOccurrenceCheck",
-        "JavadocLinkWellKnownApiCheck",
-        "JavadocMethodCheck",
-        "JavadocMissingLeadingAsteriskCheck",
-        "JavadocMissingWhitespaceAfterAsteriskCheck",
-        "JavadocParagraphCheck",
-        "JavadocSeeTagOrderCheck",
-        "JavadocStyleCheck",
-        "JavadocTagContinuationIndentationCheck",
-        "JavadocVariableCheck",
-        "LambdaBodyLengthCheck",
-        "LambdaParameterNameCheck",
-        "MatchXpathCheck",
-        "MethodTypeParameterNameCheck",
-        "MissingDeprecatedCheck",
-        "MissingJavadocMethodCheck",
-        "MissingJavadocPackageCheck",
-        "MissingJavadocTypeCheck",
-        "MissingOverrideOnRecordAccessorCheck",
-        "ModifiedControlVariableCheck",
-        "MutableExceptionCheck",
-        "NoCodeInFileCheck",
-        "NoLineWrapCheck",
-        "NoWhitespaceBeforeCaseDefaultColonCheck",
-        "NoWhitespaceBeforeCheck",
-        "NonEmptyAtclauseDescriptionCheck",
-        "NumericalPrefixesInfixesSuffixesCharacterCaseCheck",
-        "OneTopLevelClassCheck",
-        "OverloadMethodsDeclarationOrderCheck",
-        "PackageAnnotationCheck",
-        "PackageDeclarationCheck",
-        "PackageNameCheck",
-        "ParameterAssignmentCheck",
-        "PatternVariableAssignmentCheck",
-        "PatternVariableNameCheck",
-        "RecordComponentNameCheck",
-        "RecordComponentNumberCheck",
-        "RecordTypeParameterNameCheck",
-        "RedundantModifierCheck",
-        "RegexpCheck",
-        "RegexpSinglelineJavaCheck",
-        "RequireEmptyLineBeforeBlockTagGroupCheck",
-        "RequireThisCheck",
-        "SealedShouldHavePermitsListCheck",
-        "SingleLineJavadocCheck",
-        "StaticVariableNameCheck",
-        "SummaryJavadocCheck",
-        "SuppressWarningsCheck",
-        "SuppressWarningsHolder",
-        "TextBlockGoogleStyleFormattingCheck",
-        "TypeNameCheck",
-        "UnnecessaryNullCheckWithInstanceOfCheck",
-        "UnnecessaryParenthesesCheck",
-        "UnnecessarySemicolonAfterTypeMemberDeclarationCheck",
-        "UnnecessarySemicolonInTryWithResourcesCheck",
-        "UnusedCatchParameterShouldBeUnnamedCheck",
-        "UnusedImportsCheck",
-        "UnusedLambdaParameterShouldBeUnnamedCheck",
-        "UnusedTryResourceShouldBeUnnamedCheck",
-        "UnnecessaryFullyQualifiedTypeCheck",
-        "UseEnhancedSwitchCheck",
-        "VariableDeclarationUsageDistanceCheck",
-        "WhenShouldBeUsedCheck",
-        "WhitespaceAfterCheck"
-    );
-
     @Test
     public void testAllChecksHaveCompactSourceCoverage() throws Exception {
         final List<String> failures = new ArrayList<>();
 
         for (Class<?> check : CheckUtil.getCheckstyleChecks()) {
-            if (!SUPPRESSED_CHECKS.contains(check.getSimpleName())) {
-                failures.addAll(findCoverageFailures(check));
-            }
+            failures.addAll(findCoverageFailures(check));
         }
 
         if (!failures.isEmpty()) {
-            assertWithMessage("The following checks lack compact source input coverage:\n"
-                    + String.join("\n", failures)).fail();
+            final String template =
+                """
+                The following checks lack compact source input coverage:
+                %s\
+                """;
+            assertWithMessage(String.format(Locale.ROOT, template,
+                    String.join("\n", failures))).fail();
         }
     }
 
@@ -244,8 +142,11 @@ public class AllChecksCompactSourceCoverageTest {
                 detail = ": missing a compact source input";
             }
             else {
-                detail = ": missing a default-config compact source input "
-                        + "(all properties at default)";
+                detail =
+                    """
+                    : missing a default-config compact source input \
+                    (all properties at default)\
+                    """;
             }
             failures.add(check.getSimpleName() + detail);
         }
@@ -256,9 +157,12 @@ public class AllChecksCompactSourceCoverageTest {
                 .filter(property -> !exercised.contains(property))
                 .collect(Collectors.toCollection(TreeSet::new));
         if (!missing.isEmpty()) {
-            failures.add(check.getSimpleName()
-                    + ": compact source inputs do not exercise these properties at a "
-                    + "non-default value: " + missing);
+            final String template =
+                """
+                %s: compact source inputs do not exercise these properties at a \
+                non-default value: %s\
+                """;
+            failures.add(String.format(Locale.ROOT, template, check.getSimpleName(), missing));
         }
         return failures;
     }

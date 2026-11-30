@@ -81,6 +81,16 @@ public class NoCodeInFileCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testNoCodeInFileCompactSourceFileDefault() throws Exception {
+        final String[] expected = {
+            "1: " + getCheckMessage(MSG_KEY_NO_CODE),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputNoCodeInFileCompactSourceFileDefault.java"),
+                expected);
+    }
+
+    @Test
     public void testFileContainingCode() throws Exception {
         verifyWithInlineConfigParser(
                 getPath("InputNoCodeInFile4.java"),
@@ -94,6 +104,13 @@ public class NoCodeInFileCheckTest extends AbstractModuleTestSupport {
         };
         verifyWithInlineConfigParser(
                 getPath("InputNoCodeInFile5.java"), expected);
+    }
+
+    @Test
+    public void testCompactSourceDefault() throws Exception {
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputNoCodeInFileCompactDefault.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
 }

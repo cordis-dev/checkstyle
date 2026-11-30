@@ -61,8 +61,15 @@
     <Bug pattern="RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE" />
   </Match>
   <Match>
-    <!-- There is some empty methods in AbstractCheck/AbstractJavadocCheck.
-         Making them abstract requires too much boilerplate in subclasses. -->
+    <!-- There are empty methods in AbstractCheck, AbstractFileSetCheck,
+         AbstractJavadocCheck, and AbstractViolationReporter. Making them
+         abstract requires too much boilerplate in subclasses. -->
+    <Or>
+      <Class name="com.puppycrawl.tools.checkstyle.api.AbstractCheck"/>
+      <Class name="com.puppycrawl.tools.checkstyle.api.AbstractFileSetCheck"/>
+      <Class name="com.puppycrawl.tools.checkstyle.api.AbstractViolationReporter"/>
+      <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck"/>
+    </Or>
     <Bug pattern="ACEM_ABSTRACT_CLASS_EMPTY_METHODS"/>
   </Match>
   <Match>
@@ -89,6 +96,13 @@
   <Match>
     <!-- Till https://github.com/mebigfatguy/fb-contrib/issues/309 -->
     <Bug pattern="CE_CLASS_ENVY"/>
+  </Match>
+  <Match>
+    <!-- The two command-line arguments are positional: args[0] is the xdocs directory
+         and args[1] is the output file, and their count is checked first. -->
+    <Class name="com.puppycrawl.tools.checkstyle.site.SearchIndexGenerator"/>
+    <Method name="execute"/>
+    <Bug pattern="CLI_CONSTANT_LIST_INDEX"/>
   </Match>
   <Match>
     <!-- These fields are restricted caches which must remain populated until the process ends. -->
@@ -144,6 +158,21 @@
     <Bug pattern="EQ_DOESNT_OVERRIDE_EQUALS"/>
   </Match>
   <Match>
+    <!-- Swing classes are Serializable only through JFrame and AbstractTableModel, and are
+         never serialized. Their models are transient, so they do not need to be Serializable. -->
+    <Or>
+      <And>
+        <Class name="com.puppycrawl.tools.checkstyle.gui.MainFrame"/>
+        <Field name="model"/>
+      </And>
+      <And>
+        <Class name="com.puppycrawl.tools.checkstyle.gui.TreeTableModelAdapter"/>
+        <Field name="treeTableModel"/>
+      </And>
+    </Or>
+    <Bug pattern="NFF_NON_FUNCTIONAL_FIELD"/>
+  </Match>
+  <Match>
     <!-- It is better to catch all exceptions since it can throw a runtime exception. -->
     <Class name="com.puppycrawl.tools.checkstyle.checks.TranslationCheck"/>
     <Method name="getTranslationKeys"/>
@@ -183,8 +212,15 @@
   <Match>
     <!-- Must scan entire list to find the best item. -->
     <Class name="com.puppycrawl.tools.checkstyle.checks.imports.ImportOrderCheck"/>
-    <Method name="getGroupNumber"/>
+    <Method name="findGroupNumber"/>
     <Bug pattern="SLS_SUSPICIOUS_LOOP_SEARCH"/>
+  </Match>
+  <Match>
+    <!-- symbolCodes is the String value of the property, which is documented and has its
+         default value on the field. It is parsed into code points and ranges once it is set. -->
+    <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalSymbolCheck"/>
+    <Method name="parseSymbolCodes"/>
+    <Bug pattern="STT_STRING_PARSING_A_FIELD"/>
   </Match>
   <Match>
     <!-- Better to use DetailAstImpl here to avoid needless dependency of API package. -->
@@ -198,23 +234,47 @@
     <Class name="com.puppycrawl.tools.checkstyle.JavaAstVisitor"/>
     <Bug pattern="PSC_PRESIZE_COLLECTIONS"/>
   </Match>
+  <Match>
+    <!-- These classes do not represent value objects requiring custom equals methods. -->
+    <Or>
+      <Class name="com.puppycrawl.tools.checkstyle.api.BeforeExecutionFileFilterSet"/>
+      <Class name="com.puppycrawl.tools.checkstyle.api.Comment"/>
+      <Class name="com.puppycrawl.tools.checkstyle.api.FilterSet"/>
+      <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.IndentLevel"/>
+      <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTag"/>
+    </Or>
+    <Bug pattern="IMC_IMMATURE_CLASS_NO_EQUALS"/>
+  </Match>
   <!-- After https://github.com/checkstyle/checkstyle/issues/11140
        there should be one section per one bug pattern, with list of allowed classes or methods -->
   <Match>
+    <!-- RootModule.destroy() is public API, IOException appeared long time after this
+         method become used in all solutions, we decided to keep it unchanged to not
+         cause migration problems for users -->
+    <Class name="com.puppycrawl.tools.checkstyle.Checker"/>
+    <Method name="destroy"/>
+    <Bug pattern="EXS_EXCEPTION_SOFTENING_NO_CHECKED"/>
+  </Match>
+  <Match>
+    <!-- Wrapping checked exceptions into CheckstyleException or runtime exceptions is
+         intentional when conforming to framework APIs or make sure that context that caused
+         it is preserved in wrapping Exception. -->
+    <Bug pattern="EXS_EXCEPTION_SOFTENING_NO_CONSTRAINTS"/>
+  </Match>
+  <Match>
+    <!-- logging is not used to benefit from tracing or debugging by toString -->
+    <Bug pattern="IMC_IMMATURE_CLASS_NO_TOSTRING"/>
+  </Match>
+  <Match>
+    <!-- It is normal practice to have public/protected method to be named in good way,
+         and have private method named the same to do all/majority of work. Second method
+         is static so means that logic is stateless that is good marker. -->
+    <Class name="com.puppycrawl.tools.checkstyle.api.AbstractViolationReporter"/>
+    <Method name="getMessageBundle"/>
+    <Bug pattern="MOM_MISLEADING_OVERLOAD_MODEL"/>
+  </Match>
+  <Match>
     <Bug pattern="
-      CLI_CONSTANT_LIST_INDEX,
-      EXS_EXCEPTION_SOFTENING_NO_CHECKED,
-      EXS_EXCEPTION_SOFTENING_NO_CONSTRAINTS,
-      FCCD_FIND_CLASS_CIRCULAR_DEPENDENCY,
-      IMC_IMMATURE_CLASS_BAD_SERIALVERSIONUID,
-      IMC_IMMATURE_CLASS_NO_EQUALS,
-      IMC_IMMATURE_CLASS_NO_TOSTRING,
-      IMC_IMMATURE_CLASS_PRINTSTACKTRACE,
-      MOM_MISLEADING_OVERLOAD_MODEL,
-      NFF_NON_FUNCTIONAL_FIELD,
-      OPM_OVERLY_PERMISSIVE_METHOD,
-      PMB_INSTANCE_BASED_THREAD_LOCAL,
-      STT_STRING_PARSING_A_FIELD,
       WEM_WEAK_EXCEPTION_MESSAGING,
       " />
   </Match>
@@ -223,12 +283,141 @@
     <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
   </Match>
   <Match>
+    <!-- RootModule.destroy() is public API and cannot declare IOException, so a cache
+         persist failure is wrapped in IllegalStateException, see
+         CheckerTest#testDestroyCheckerWithWrongCacheFileNameLength -->
+    <Class name="com.puppycrawl.tools.checkstyle.Checker"/>
+    <Method name="destroy"/>
+    <Bug pattern="EXS_EXCEPTION_SOFTENING_NO_CHECKED"/>
+  </Match>
+  <Match>
+    <!-- until https://github.com/checkstyle/checkstyle/issues/22797 -->
+    <Or>
+      <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.CatchHandler"/>
+      <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.LambdaHandler"/>
+    </Or>
+    <Bug pattern="FCCD_FIND_CLASS_CIRCULAR_DEPENDENCY"/>
+  </Match>
+  <Match>
+    <!-- Swing TreeTable architecture requires mutual references between tree table,
+         presentation model, and cell renderers. -->
+    <Or>
+      <Class name="com.puppycrawl.tools.checkstyle.gui.ListToTreeSelectionModelWrapper"/>
+      <Class name="com.puppycrawl.tools.checkstyle.gui.ParseTreeTablePresentation"/>
+      <Class name="com.puppycrawl.tools.checkstyle.gui.TreeTableCellRenderer"/>
+    </Or>
+    <Bug pattern="FCCD_FIND_CLASS_CIRCULAR_DEPENDENCY"/>
+  </Match>
+  <Match>
+    <!-- until https://github.com/checkstyle/checkstyle/issues/22796 -->
+    <Or>
+      <Class name="com.puppycrawl.tools.checkstyle.utils.XpathUtil"/>
+      <Class name="com.puppycrawl.tools.checkstyle.xpath.RootNode"/>
+    </Or>
+    <Bug pattern="FCCD_FIND_CLASS_CIRCULAR_DEPENDENCY"/>
+  </Match>
+  <Match>
+    <!-- Printing stack trace is intended for Main#main on fatal CheckstyleException. -->
+    <Class name="com.puppycrawl.tools.checkstyle.Main"/>
+    <Method name="main"/>
+    <Bug pattern="IMC_IMMATURE_CLASS_PRINTSTACKTRACE"/>
+  </Match>
+  <Match>
     <!-- Checks and filters are treated differently. -->
     <Or>
       <Class name="com.puppycrawl.tools.checkstyle.Checker"/>
       <Class name="com.puppycrawl.tools.checkstyle.TreeWalker"/>
     </Or>
     <Bug pattern="ITC_INHERITANCE_TYPE_CHECKING"/>
+  </Match>
+  <Match>
+    <!-- until https://github.com/checkstyle/checkstyle/issues/4409 -->
+    <Or>
+      <Class name="com.puppycrawl.tools.checkstyle.api.AbstractCheck"/>
+      <Class name="com.puppycrawl.tools.checkstyle.api.AbstractFileSetCheck"/>
+      <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck"/>
+    </Or>
+    <Bug pattern="PMB_INSTANCE_BASED_THREAD_LOCAL"/>
+  </Match>
+  <Match>
+    <!-- Public constructors of Checkstyle public API classes.
+         Constructors of public classes are ok to be public. -->
+    <Or>
+      <Class name="com.puppycrawl.tools.checkstyle.DefaultLogger"/>
+      <Class name="com.puppycrawl.tools.checkstyle.PackageObjectFactory"/>
+      <Class name="com.puppycrawl.tools.checkstyle.api.Violation"/>
+      <Class name="com.puppycrawl.tools.checkstyle.xpath.XpathQueryGenerator"/>
+    </Or>
+    <Method name="&lt;init&gt;"/>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
+    <!-- Public methods of Checkstyle public API classes.
+         Their visibility cannot be reduced without breaking backward compatibility
+         or subclassing contracts. -->
+    <Class name="com.puppycrawl.tools.checkstyle.Checker"/>
+    <Or>
+      <Method name="addBeforeExecutionFileFilter"/>
+      <Method name="addFileSetCheck"/>
+      <Method name="addFilter"/>
+    </Or>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
+    <!-- Public methods of Checkstyle public API classes. -->
+    <Class name="com.puppycrawl.tools.checkstyle.ConfigurationLoader"/>
+    <Method name="loadConfiguration"/>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
+    <!-- Public methods of Checkstyle public API classes. -->
+    <Class name="com.puppycrawl.tools.checkstyle.api.FileContents"/>
+    <Or>
+      <Method name="lineIsBlank"/>
+      <Method name="lineIsComment"/>
+      <Method name="reportBlockComment"/>
+      <Method name="reportSingleLineComment"/>
+    </Or>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
+    <!-- Methods designed for subclass extension in checks. -->
+    <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck"/>
+    <Or>
+      <Method name="acceptJavadocWithNonTightHtml"/>
+      <Method name="beginJavadocTree"/>
+      <Method name="finishJavadocTree"/>
+      <Method name="leaveJavadocToken"/>
+    </Or>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
+    <!-- Utility methods of Checkstyle utility classes. -->
+    <Class name="com.puppycrawl.tools.checkstyle.utils.CommonUtil"/>
+    <Or>
+      <Method name="getResourceFromClassPath"/>
+      <Method name="getWebOrFileProtocolUri"/>
+      <Method name="isIdentifier"/>
+    </Or>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
+    <!-- Utility methods of Checkstyle utility classes. -->
+    <Class name="com.puppycrawl.tools.checkstyle.utils.BlockCommentPosition"/>
+    <Or>
+      <Method name="isOnAnnotationDef"/>
+      <Method name="isOnAnnotationField"/>
+      <Method name="isOnClass"/>
+      <Method name="isOnCompactConstructor"/>
+      <Method name="isOnConstructor"/>
+      <Method name="isOnEnum"/>
+      <Method name="isOnEnumConstant"/>
+      <Method name="isOnField"/>
+      <Method name="isOnInterface"/>
+      <Method name="isOnMethod"/>
+      <Method name="isOnRecord"/>
+    </Or>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
   </Match>
   <Match>
     <!-- Swing TreeModel API requires passing 'this' as event source -->

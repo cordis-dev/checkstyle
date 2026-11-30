@@ -65,7 +65,7 @@ public class MethodTypeParameterNameCheckTest
         final String[] expected = {
             "14:13: " + getCheckMessage(MSG_INVALID_PATTERN, "TT", pattern),
             "16:6: " + getCheckMessage(MSG_INVALID_PATTERN, "e_e", pattern),
-            "26:6: " + getCheckMessage(MSG_INVALID_PATTERN, "Tfo$o2T", pattern),
+            "26:6: " + getCheckMessage(MSG_INVALID_PATTERN, "Two$o2T", pattern),
             "30:6: " + getCheckMessage(MSG_INVALID_PATTERN, "foo", pattern),
             "35:10: " + getCheckMessage(MSG_INVALID_PATTERN, "_fo", pattern),
         };
@@ -82,13 +82,45 @@ public class MethodTypeParameterNameCheckTest
         final String[] expected = {
             "14:13: " + getCheckMessage(MSG_INVALID_PATTERN, "TT", pattern),
             "16:6: " + getCheckMessage(MSG_INVALID_PATTERN, "e_e", pattern),
-            "26:6: " + getCheckMessage(MSG_INVALID_PATTERN, "Tfo$o2T", pattern),
+            "26:6: " + getCheckMessage(MSG_INVALID_PATTERN, "Two$o2T", pattern),
             "35:10: " + getCheckMessage(MSG_INVALID_PATTERN, "_fo", pattern),
             "42:6: " + getCheckMessage(MSG_INVALID_PATTERN, "E", pattern),
             "44:14: " + getCheckMessage(MSG_INVALID_PATTERN, "T", pattern),
         };
         verifyWithInlineConfigParser(
                 getPath("InputMethodTypeParameterName1.java"), expected);
+    }
+
+    @Test
+    public void testMethodTypeParameterNameCompactSourceFileDefault() throws Exception {
+
+        final String pattern = "^[A-Z]$";
+
+        final String[] expected = {
+            "16:2: " + getCheckMessage(MSG_INVALID_PATTERN, "t", pattern),
+            "19:2: " + getCheckMessage(MSG_INVALID_PATTERN, "TT", pattern),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/"
+                        + "InputMethodTypeParameterNameCompactSourceFileDefault.java"),
+                expected);
+    }
+
+    @Test
+    public void testMethodTypeParameterNameCompactSourceFileProperties() throws Exception {
+
+        final String pattern = "^[A-Z][a-z]+$";
+
+        final String[] expected = {
+            "16:2: " + getCheckMessage(MSG_INVALID_PATTERN, "T", pattern),
+            "19:2: " + getCheckMessage(MSG_INVALID_PATTERN, "lower", pattern),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/"
+                        + "InputMethodTypeParameterNameCompactSourceFileProperties.java"),
+                expected);
     }
 
 }

@@ -3072,6 +3072,37 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testAnnotationFieldConstants() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("arrayInitIndent", "4");
+        checkConfig.addProperty("basicOffset", "4");
+        checkConfig.addProperty("braceAdjustment", "0");
+        checkConfig.addProperty("caseIndent", "4");
+        checkConfig.addProperty("forceStrictCondition", "false");
+        checkConfig.addProperty("lineWrappingIndentation", "8");
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("throwsIndent", "4");
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWarns(checkConfig, getPath("InputIndentationAnnotationFieldConstants.java"),
+                expected);
+    }
+
+    @Test
+    public void testAnonymousClassArgumentOfWrappedCall() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("tabWidth", "8");
+        checkConfig.addProperty("basicOffset", "2");
+        checkConfig.addProperty("braceAdjustment", "0");
+        checkConfig.addProperty("caseIndent", "2");
+        checkConfig.addProperty("lineWrappingIndentation", "4");
+        checkConfig.addProperty("throwsIndent", "4");
+        checkConfig.addProperty("arrayInitIndent", "2");
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWarns(checkConfig, getPath("InputIndentationAnonymousClassArgument.java"),
+                expected);
+    }
+
+    @Test
     public void testAnonymousClassInMethodWithCurlyOnNewLine() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
         checkConfig.addProperty("tabWidth", "4");
@@ -4159,59 +4190,35 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testSwitchExpressionAsInvocationTarget() throws Exception {
-        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
-        checkConfig.addProperty("tabWidth", "4");
-        checkConfig.addProperty("basicOffset", "4");
-        checkConfig.addProperty("braceAdjustment", "0");
-        checkConfig.addProperty("caseIndent", "4");
-        checkConfig.addProperty("lineWrappingIndentation", "4");
-        checkConfig.addProperty("forceStrictCondition", "false");
-
         final String[] expected = {
-            "50:25: " + getCheckMessage(MSG_CHILD_ERROR, "lambda", 24, 16),
-            "52:25: " + getCheckMessage(MSG_CHILD_ERROR, "lambda", 24, 16),
+            "54:25: " + getCheckMessage(MSG_CHILD_ERROR, "lambda", 24, 16),
+            "57:25: " + getCheckMessage(MSG_CHILD_ERROR, "lambda", 24, 16),
         };
-        verify(checkConfig,
+        verifyWithInlineConfigParser(
             getPath("InputIndentationSwitchExpressionAsInvocationTarget.java"),
             expected);
     }
 
     @Test
     public void testLambdaCastAsInvocationTarget() throws Exception {
-        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
-        checkConfig.addProperty("tabWidth", "4");
-        checkConfig.addProperty("basicOffset", "4");
-        checkConfig.addProperty("braceAdjustment", "0");
-        checkConfig.addProperty("caseIndent", "4");
-        checkConfig.addProperty("lineWrappingIndentation", "4");
-        checkConfig.addProperty("forceStrictCondition", "false");
-
         final String[] expected = {
-            "16:25: " + getCheckMessage(MSG_CHILD_ERROR_MULTI, "block", 24, "12, 20"),
-            "29:25: " + getCheckMessage(MSG_CHILD_ERROR_MULTI, "block", 24, "12, 20"),
+            "20:25: " + getCheckMessage(MSG_CHILD_ERROR_MULTI, "block", 24, "12, 20"),
+            "34:25: " + getCheckMessage(MSG_CHILD_ERROR_MULTI, "block", 24, "12, 20"),
         };
-        verify(checkConfig,
+        verifyWithInlineConfigParser(
             getPath("InputIndentationLambdaCastAsInvocationTarget.java"),
             expected);
     }
 
     @Test
     public void testIndentationChainedMethodCallWithLambda() throws Exception {
-        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
-        checkConfig.addProperty("tabWidth", "4");
-        checkConfig.addProperty("basicOffset", "4");
-        checkConfig.addProperty("braceAdjustment", "0");
-        checkConfig.addProperty("caseIndent", "4");
-        checkConfig.addProperty("lineWrappingIndentation", "4");
-        checkConfig.addProperty("forceStrictCondition", "false");
-
         final String[] expected = {
-            "23:29: " + getCheckMessage(MSG_ERROR, "if", 28, "20"),
-            "24:33: " + getCheckMessage(MSG_CHILD_ERROR, "if", 32, "24"),
-            "25:29: " + getCheckMessage(MSG_ERROR, "if rcurly", 28, "20"),
-            "26:25: " + getCheckMessage(MSG_ERROR, "block rcurly", 24, "16"),
+            "26:29: " + getCheckMessage(MSG_ERROR, "if", 28, "20"),
+            "28:33: " + getCheckMessage(MSG_CHILD_ERROR, "if", 32, "24"),
+            "30:29: " + getCheckMessage(MSG_ERROR, "if rcurly", 28, "20"),
+            "32:25: " + getCheckMessage(MSG_ERROR, "block rcurly", 24, "16"),
         };
-        verify(checkConfig,
+        verifyWithInlineConfigParser(
             getPath("InputIndentationChainedMethodCallWithLambda.java"),
             expected);
     }
@@ -4445,6 +4452,23 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
 
         final String fileName = getPath(
                 "InputIndentationAnnotationArray.java");
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWarns(checkConfig, fileName, expected);
+    }
+
+    @Test
+    public void testIndentationAnnotationArrayClosingParenthesis() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("basicOffset", "4");
+        checkConfig.addProperty("braceAdjustment", "0");
+        checkConfig.addProperty("caseIndent", "4");
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("throwsIndent", "4");
+        checkConfig.addProperty("lineWrappingIndentation", "4");
+        checkConfig.addProperty("arrayInitIndent", "4");
+
+        final String fileName = getPath(
+                "InputIndentationAnnotationArrayClosingParenthesis.java");
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWarns(checkConfig, fileName, expected);
     }
@@ -4891,6 +4915,31 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
             "91:5: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 4, 6),
         };
         verifyWarns(checkConfig, fileName, expected);
+    }
+
+    @Test
+    public void testIndentationCompactSourceFileDefault() throws Exception {
+        final String[] expected = {
+            "16:3: " + getCheckMessage(MSG_ERROR, "member def type", 2, 0),
+            "27:3: " + getCheckMessage(MSG_ERROR, "method def modifier", 2, 0),
+            "28:7: " + getCheckMessage(MSG_CHILD_ERROR, "method def", 6, 4),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "compact/InputIndentationCompactSourceFileDefault.java"),
+                expected);
+    }
+
+    @Test
+    public void testIndentationCompactSourceFileProperties() throws Exception {
+        final String[] expected = {
+            "21:3: " + getCheckMessage(MSG_ERROR, "if lcurly", 2, 4),
+            "23:3: " + getCheckMessage(MSG_ERROR, "if rcurly", 2, 4),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "compact/InputIndentationCompactSourceFileProperties.java"),
+                expected);
     }
 
     private static final class IndentAudit implements AuditListener {

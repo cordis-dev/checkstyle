@@ -647,7 +647,7 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .that(cache)
             .hasSize(expectedNumberOfObjectsInCache);
 
-        final String expectedConfigHash = "D581D4A2BD482D4E1EF1F82459356BA2D8A3B" + "FC3";
+        final String expectedConfigHash = "2695A8A00936EDE2CF4424C52B8479E6206D89C6";
         assertWithMessage("Cache has unexpected hash")
             .that(cache.getProperty(PropertyCacheFile.CONFIG_HASH_KEY))
             .isEqualTo(expectedConfigHash);
@@ -1060,10 +1060,14 @@ public class CheckerTest extends AbstractModuleTestSupport {
 
         assertWithMessage("Processing failure must still be propagated")
                 .that(exception).hasCauseThat().isInstanceOf(IndexOutOfBoundsException.class);
+        final String expectedSuffix =
+                """
+                </file>
+                </checkstyle>
+                """.replace("\n", System.lineSeparator());
         assertWithMessage("XML report must close the file and audit after a failure")
                 .that(output.toString(StandardCharsets.UTF_8))
-                .endsWith("</file>" + System.lineSeparator()
-                        + "</checkstyle>" + System.lineSeparator());
+                .endsWith(expectedSuffix);
         checker.destroy();
     }
 
@@ -1222,10 +1226,14 @@ public class CheckerTest extends AbstractModuleTestSupport {
         // destroy is called by Main
         checker.destroy();
 
+        final String expectedSuffix =
+                """
+                </file>
+                </checkstyle>
+                """.replace("\n", System.lineSeparator());
         assertWithMessage("XML report must close the file and audit after an error")
                 .that(output.toString(StandardCharsets.UTF_8))
-                .endsWith("</file>" + System.lineSeparator()
-                        + "</checkstyle>" + System.lineSeparator());
+                .endsWith(expectedSuffix);
 
         final Properties cache = new Properties();
         try (BufferedReader reader = Files.newBufferedReader(cacheFile.toPath())) {

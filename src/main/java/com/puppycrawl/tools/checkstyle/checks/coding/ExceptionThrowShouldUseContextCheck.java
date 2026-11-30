@@ -198,7 +198,8 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
         final List<DetailAST> scopes = new ArrayList<>();
         DetailAST current = node;
         boolean methodScopeFound = false;
-        while (!methodScopeFound && current.getType() != TokenTypes.OBJBLOCK) {
+        while (!methodScopeFound && current.getType() != TokenTypes.OBJBLOCK
+                && current.getType() != TokenTypes.COMPACT_COMPILATION_UNIT) {
             final int type = current.getType();
             switch (type) {
                 case TokenTypes.METHOD_DEF, TokenTypes.CTOR_DEF,
@@ -294,8 +295,9 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
             for (DetailAST param = parameters.getFirstChild();
                  param != null;
                  param = param.getNextSibling()) {
-                if (param.getType() == TokenTypes.PARAMETER_DEF) {
-                    final DetailAST ident = param.findFirstToken(TokenTypes.IDENT);
+                final DetailAST ident = param.findFirstToken(TokenTypes.IDENT);
+                // commas and receiver parameter have no identifier
+                if (ident != null) {
                     contextVars.add(ident.getText());
                 }
             }

@@ -52,7 +52,7 @@ public class SuppressFilterElementTest {
     public void testDecideViolation() {
         final Violation violation =
             new Violation(1, 0, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         // deny because there are matches on file and check names
         assertWithMessage("Names match")
             .that(filter.accept(ev))
@@ -63,7 +63,7 @@ public class SuppressFilterElementTest {
     public void testDecideByMessage() {
         final Violation violation =
             new Violation(1, 0, "", "", null, null, getClass(), "Test");
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement filter1 =
                 new SuppressFilterElement(null, null, "Test", null, null, null);
         final SuppressFilterElement filter2 =
@@ -80,7 +80,7 @@ public class SuppressFilterElementTest {
     public void testDecideByLine() {
         final Violation violation =
             new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement filter1 =
                 new SuppressFilterElement("Test", "Test", null, null, "1-10", null);
         final SuppressFilterElement filter2 =
@@ -103,7 +103,7 @@ public class SuppressFilterElementTest {
     public void testDecideByColumn() {
         final Violation violation =
             new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement filter1 =
                 new SuppressFilterElement("Test", "Test", null, null, null, "1-10");
         final SuppressFilterElement filter2 =
@@ -122,7 +122,7 @@ public class SuppressFilterElementTest {
     public void testDecideByNoCriteriaConfigured() {
         final Violation violation =
                 new Violation(1, 0, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement((String) null, null, null, null, null, null);
         assertWithMessage("filter should accept all events")
@@ -134,7 +134,7 @@ public class SuppressFilterElementTest {
     public void testDecideByCheckRegExpOnlyConfigured() {
         final Violation matchingViolation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent matchingEvent = new AuditEvent(this, "ATest.java", matchingViolation);
+        final AuditEvent matchingEvent = new AuditEvent(this, "FirstTest.java", matchingViolation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement(null, getClass().getCanonicalName(),
                         null, null, null, null);
@@ -147,7 +147,7 @@ public class SuppressFilterElementTest {
     public void testDecideByModuleIdOnlyConfigured() {
         final Violation matchingViolation =
                 new Violation(1, 0, "", "", null, "MyModule", getClass(), null);
-        final AuditEvent matchingEvent = new AuditEvent(this, "ATest.java", matchingViolation);
+        final AuditEvent matchingEvent = new AuditEvent(this, "FirstTest.java", matchingViolation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement((String) null, null, null, "MyModule", null, null);
         assertWithMessage("Event matching only the module id should be suppressed")
@@ -159,7 +159,7 @@ public class SuppressFilterElementTest {
     public void testDecideByLineOnlyConfigured() {
         final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement((String) null, null, null, null, "1-10", null);
         assertWithMessage("Event matching only line range should be suppressed")
@@ -171,7 +171,7 @@ public class SuppressFilterElementTest {
     public void testDecideByColumnOnlyConfigured() {
         final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement((String) null, null, null, null, null, "1-10");
         assertWithMessage("Event matching only column range should be suppressed")
@@ -181,9 +181,9 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndModuleMatchingFileNameNull() {
-        final Violation message =
+        final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, null, message);
+        final AuditEvent ev = new AuditEvent(this, null, violation);
         assertWithMessage("Filter should accept valid event")
                 .that(filter.accept(ev))
                 .isTrue();
@@ -191,7 +191,7 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndModuleMatchingMessageNull() {
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", null);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", null);
         assertWithMessage("Filter should accept valid event")
                 .that(filter.accept(ev))
                 .isTrue();
@@ -201,7 +201,7 @@ public class SuppressFilterElementTest {
     public void testDecideByFileNameAndModuleMatchingModuleNull() {
         final Violation violation =
                 new Violation(10, 10, "", "", null, "MyModule", getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         assertWithMessage("Filter should not accept invalid event")
                 .that(filter.accept(ev))
                 .isFalse();
@@ -211,7 +211,7 @@ public class SuppressFilterElementTest {
     public void testDecideByFileNameAndModuleMatchingModuleEqual() {
         final Violation violation =
                 new Violation(10, 10, "", "", null, "MyModule", getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement("Test", "Test", null, "MyModule", null, null);
 
@@ -222,9 +222,9 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndModuleMatchingModuleNotEqual() {
-        final Violation message =
+        final Violation violation =
                 new Violation(10, 10, "", "", null, "TheirModule", getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", message);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement("Test", "Test", null, "MyModule", null, null);
 
@@ -235,9 +235,9 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndModuleMatchingRegExpNotMatch() {
-        final Violation message =
+        final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "T1est", message);
+        final AuditEvent ev = new AuditEvent(this, "T1est", violation);
         assertWithMessage("Filter should accept valid event")
                 .that(filter.accept(ev))
                 .isTrue();
@@ -245,9 +245,9 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndModuleMatchingRegExpMatch() {
-        final Violation message =
+        final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "TestSUFFIX", message);
+        final AuditEvent ev = new AuditEvent(this, "TestSUFFIX", violation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement("Test", null, null, null, null, null);
         assertWithMessage("Filter should not accept invalid event")
@@ -257,9 +257,9 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndModuleMatchingCheckRegExpNotMatch() {
-        final Violation message =
+        final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", message);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter = new SuppressFilterElement("Test",
                 "NON_EXISTENT_CHECK", null, "MyModule", null, null);
         assertWithMessage("Filter should accept valid event")
@@ -269,9 +269,9 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndModuleMatchingCheckRegExpMatch() {
-        final Violation message =
+        final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", message);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter = new SuppressFilterElement("Test",
                 getClass().getCanonicalName(), null, null, null, null);
 
@@ -282,9 +282,9 @@ public class SuppressFilterElementTest {
 
     @Test
     public void testDecideByFileNameAndSourceNameCheckRegExpNotMatch() {
-        final Violation message =
+        final Violation violation =
                 new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "ATest.java", message);
+        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
         final SuppressFilterElement myFilter =
                 new SuppressFilterElement("Test", TreeWalkerTest.class.getCanonicalName(),
                         null, null, null, null);

@@ -46,6 +46,24 @@ public class AstRegressionTest extends AbstractTreeTestSupport {
     }
 
     @Test
+    public void testClassAstTree1Operators() throws Exception {
+        verifyAst(getPath("ExpectedRegressionJavaClass1OperatorsAst.txt"),
+                getPath("InputRegressionJavaClass1Operators.java"));
+    }
+
+    @Test
+    public void testClassAstTree1Literals() throws Exception {
+        verifyAst(getPath("ExpectedRegressionJavaClass1LiteralsAst.txt"),
+                getPath("InputRegressionJavaClass1Literals.java"));
+    }
+
+    @Test
+    public void testClassAstTree1Statements() throws Exception {
+        verifyAst(getPath("ExpectedRegressionJavaClass1StatementsAst.txt"),
+                getPath("InputRegressionJavaClass1Statements.java"));
+    }
+
+    @Test
     public void testClassAstTree2() throws Exception {
         verifyAst(getPath("ExpectedRegressionJavaClass2Ast.txt"),
                 getPath("InputRegressionJavaClass2.java"));
@@ -127,6 +145,12 @@ public class AstRegressionTest extends AbstractTreeTestSupport {
     public void testJava14InstanceofWithPatternMatching() throws Exception {
         verifyAst(getPath("java14/ExpectedJava14InstanceofWithPatternMatchingAST.txt"),
                 getNonCompilablePath("java14/InputJava14InstanceofWithPatternMatching.java"));
+    }
+
+    @Test
+    public void testJava14InstanceofWithPatternMatching2() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14InstanceofWithPatternMatching2AST.txt"),
+                getNonCompilablePath("java14/InputJava14InstanceofWithPatternMatching2.java"));
     }
 
     @Test
@@ -219,6 +243,18 @@ public class AstRegressionTest extends AbstractTreeTestSupport {
     }
 
     @Test
+    public void testJava14Records2() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14Records2.txt"),
+                getPath("java14/InputJava14Records2.java"));
+    }
+
+    @Test
+    public void testJava14Records3() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14Records3.txt"),
+                getPath("java14/InputJava14Records3.java"));
+    }
+
+    @Test
     public void testJava14RecordsTopLevel() throws Exception {
         verifyAst(getPath("java14/ExpectedJava14RecordsTopLevel.txt"),
                 getPath("java14/InputJava14RecordsTopLevel.java"));
@@ -237,6 +273,12 @@ public class AstRegressionTest extends AbstractTreeTestSupport {
     }
 
     @Test
+    public void testJava14TextBlocks2() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14TextBlocks2.txt"),
+                getPath("java14/InputJava14TextBlocks2.java"));
+    }
+
+    @Test
     public void testJava14TextBlocksEscapes() throws Exception {
         verifyAst(getPath("java14/ExpectedJava14TextBlocksEscapesAreOneChar.txt"),
                 getPath("java14/InputJava14TextBlocksEscapesAreOneChar.java"));
@@ -246,6 +288,36 @@ public class AstRegressionTest extends AbstractTreeTestSupport {
     public void testJava14SwitchExpression() throws Exception {
         verifyAst(getPath("java14/ExpectedJava14SwitchExpression.txt"),
                 getNonCompilablePath("java14/InputJava14SwitchExpression.java"));
+    }
+
+    @Test
+    public void testJava14SwitchExpression2() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14SwitchExpression2.txt"),
+                getNonCompilablePath("java14/InputJava14SwitchExpression2.java"));
+    }
+
+    @Test
+    public void testJava14SwitchExpression3() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14SwitchExpression3.txt"),
+                getNonCompilablePath("java14/InputJava14SwitchExpression3.java"));
+    }
+
+    @Test
+    public void testJava14SwitchExpression4() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14SwitchExpression4.txt"),
+                getNonCompilablePath("java14/InputJava14SwitchExpression4.java"));
+    }
+
+    @Test
+    public void testJava14SwitchExpression5() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14SwitchExpression5.txt"),
+                getNonCompilablePath("java14/InputJava14SwitchExpression5.java"));
+    }
+
+    @Test
+    public void testJava14SwitchExpression6() throws Exception {
+        verifyAst(getPath("java14/ExpectedJava14SwitchExpression6.txt"),
+                getNonCompilablePath("java14/InputJava14SwitchExpression6.java"));
     }
 
     @Test
