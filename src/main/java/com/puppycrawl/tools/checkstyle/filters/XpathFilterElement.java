@@ -27,13 +27,14 @@ import java.util.regex.Pattern;
 import com.puppycrawl.tools.checkstyle.TreeWalkerAuditEvent;
 import com.puppycrawl.tools.checkstyle.TreeWalkerFilter;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.XpathUtil;
 import com.puppycrawl.tools.checkstyle.xpath.AbstractNode;
 import com.puppycrawl.tools.checkstyle.xpath.RootNode;
-import net.sf.saxon.Configuration;
 import net.sf.saxon.om.Item;
 import net.sf.saxon.sxpath.XPathDynamicContext;
 import net.sf.saxon.sxpath.XPathEvaluator;
 import net.sf.saxon.sxpath.XPathExpression;
+import net.sf.saxon.trans.UncheckedXPathException;
 import net.sf.saxon.trans.XPathException;
 
 /**
@@ -105,7 +106,7 @@ public final class XpathFilterElement implements TreeWalkerFilter {
         }
         else {
             final XPathEvaluator xpathEvaluator = new XPathEvaluator(
-                    Configuration.newConfiguration());
+                    XpathUtil.createConfiguration());
             try {
                 xpathExpression = xpathEvaluator.createExpression(xpathQuery);
             }
@@ -202,7 +203,7 @@ public final class XpathFilterElement implements TreeWalkerFilter {
                     xpathExpression.createDynamicContext(rootNode);
             items = xpathExpression.evaluate(xpathDynamicContext);
         }
-        catch (XPathException exc) {
+        catch (XPathException | UncheckedXPathException exc) {
             throw new IllegalStateException("Cannot initialize context and evaluate query: "
                     + xpathQuery, exc);
         }

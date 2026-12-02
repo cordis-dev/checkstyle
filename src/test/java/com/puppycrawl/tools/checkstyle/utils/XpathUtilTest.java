@@ -40,6 +40,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.xpath.AbstractNode;
 import com.puppycrawl.tools.checkstyle.xpath.RootNode;
+import net.sf.saxon.trans.XPathException;
 
 public class XpathUtilTest {
 
@@ -201,6 +202,55 @@ public class XpathUtilTest {
         assertWithMessage("Node depth should be 1")
                 .that(children.getFirst().getDepth())
                 .isEqualTo(1);
+    }
+
+    @Test
+    public void testQueryCannotReadFiles() throws IOException {
+        final File file = new File(tempFolder, "junit_" + UUID.randomUUID() + ".txt");
+        Files.writeString(file.toPath(), "content");
+        final String xpath = "/self::node()[unparsed-text('" + file.toURI() + "') = 'content']";
+        final XPathException exc =
+            getExpectedThrowable(XPathException.class,
+                () -> XpathUtil.getXpathItems(xpath, createRootNode()));
+
+        assertWithMessage("Reading a file should be prohibited")
+            .that(exc.getMessage())
+            .contains("has been prohibited");
+    }
+
+    @Test
+    public void testQueryCannotReadEnvironmentVariables() throws Exception {
+        assertWithMessage("Environment variable should not be visible")
+            .that(XpathUtil.getXpathItems("/self::node()[environment-variable('PATH')]",
+                createRootNode()))
+            .isEmpty();
+        assertWithMessage("Environment variables should not be listed")
+            .that(XpathUtil.getXpathItems(
+                "/self::node()[exists(available-environment-variables())]", createRootNode()))
+            .isEmpty();
+    }
+
+    @Test
+    public void testQueryCannotCallTransform() throws Exception {
+        final XPathException exc = getExpectedThrowable(XPathException.class,
+            () -> {
+                XpathUtil.getXpathItems("/self::node()[exists(transform(map{}))]",
+                    createRootNode());
+            });
+        assertWithMessage("fn:transform should be disabled")
+            .that(exc.getMessage())
+            .contains("has been disabled");
+        assertWithMessage("fn:transform should not be found by name")
+            .that(XpathUtil.getXpathItems("/self::node()[exists(function-lookup(QName("
+                + "'http://www.w3.org/2005/xpath-functions', 'transform'), 1))]",
+                createRootNode()))
+            .isEmpty();
+    }
+
+    private static RootNode createRootNode() {
+        final DetailAstImpl rootAst = new DetailAstImpl();
+        rootAst.setType(TokenTypes.CLASS_DEF);
+        return new RootNode(rootAst);
     }
 
     private static DetailAST createDetailAST(int type) {

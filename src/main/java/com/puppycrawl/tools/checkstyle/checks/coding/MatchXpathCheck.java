@@ -25,13 +25,14 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.XpathUtil;
 import com.puppycrawl.tools.checkstyle.xpath.AbstractNode;
 import com.puppycrawl.tools.checkstyle.xpath.RootNode;
-import net.sf.saxon.Configuration;
 import net.sf.saxon.om.Item;
 import net.sf.saxon.sxpath.XPathDynamicContext;
 import net.sf.saxon.sxpath.XPathEvaluator;
 import net.sf.saxon.sxpath.XPathExpression;
+import net.sf.saxon.trans.UncheckedXPathException;
 import net.sf.saxon.trans.XPathException;
 
 /**
@@ -94,7 +95,7 @@ public class MatchXpathCheck extends AbstractCheck {
         if (!query.isEmpty()) {
             try {
                 final XPathEvaluator xpathEvaluator =
-                        new XPathEvaluator(Configuration.newConfiguration());
+                        new XPathEvaluator(XpathUtil.createConfiguration());
                 xpathExpression = xpathEvaluator.createExpression(query);
             }
             catch (XPathException exc) {
@@ -148,7 +149,7 @@ public class MatchXpathCheck extends AbstractCheck {
                     .map(item -> (DetailAST) ((AbstractNode) item).getUnderlyingNode())
                     .toList();
         }
-        catch (XPathException exc) {
+        catch (XPathException | UncheckedXPathException exc) {
             throw new IllegalStateException("Evaluation of Xpath query failed: " + query, exc);
         }
     }

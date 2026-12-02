@@ -232,6 +232,17 @@ public class MatchXpathCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testMatchXpathCannotReadFiles() {
+        final CheckstyleException ex = getExpectedThrowable(CheckstyleException.class,
+                () -> verifyWithInlineConfigParser(getPath("InputMatchXpathReadFile.java")));
+        assertThat(ex.getCause().getMessage())
+                .isEqualTo("Evaluation of Xpath query failed: "
+                        + "//CLASS_DEF[unparsed-text('file:///' || ./IDENT/@text) = '']");
+        assertThat(ex.getCause().getCause().getMessage())
+                .contains("has been prohibited");
+    }
+
+    @Test
     public void testCompactSourceFileDefault() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(

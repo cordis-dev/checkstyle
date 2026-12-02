@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -37,11 +38,16 @@ import com.puppycrawl.tools.checkstyle.xpath.AbstractNode;
 import com.puppycrawl.tools.checkstyle.xpath.ElementNode;
 import com.puppycrawl.tools.checkstyle.xpath.RootNode;
 import net.sf.saxon.Configuration;
+import net.sf.saxon.lib.EnvironmentVariableResolver;
+import net.sf.saxon.lib.Feature;
 import net.sf.saxon.om.Item;
+import net.sf.saxon.om.NamespaceUri;
 import net.sf.saxon.om.NodeInfo;
+import net.sf.saxon.om.StructuredQName;
 import net.sf.saxon.sxpath.XPathDynamicContext;
 import net.sf.saxon.sxpath.XPathEvaluator;
 import net.sf.saxon.sxpath.XPathExpression;
+import net.sf.saxon.trans.UncheckedXPathException;
 import net.sf.saxon.trans.XPathException;
 
 /**
@@ -205,16 +211,62 @@ public final class XpathUtil {
      * @param xpath Xpath expression
      * @param rootNode {@code NodeInfo} node context
      * @return list of nodes matching xpath expression given node context
-     * @throws XPathException if Xpath cannot be parsed
+     * @throws XPathException if Xpath cannot be parsed or evaluated
      */
     public static List<NodeInfo> getXpathItems(String xpath, AbstractNode rootNode)
             throws XPathException {
-        final XPathEvaluator xpathEvaluator = new XPathEvaluator(Configuration.newConfiguration());
+        final XPathEvaluator xpathEvaluator = new XPathEvaluator(createConfiguration());
         final XPathExpression xpathExpression = xpathEvaluator.createExpression(xpath);
         final XPathDynamicContext xpathDynamicContext = xpathExpression
                 .createDynamicContext(rootNode);
-        final List<Item> items = xpathExpression.evaluate(xpathDynamicContext);
+        final List<Item> items;
+        try {
+            items = xpathExpression.evaluate(xpathDynamicContext);
+        }
+        catch (UncheckedXPathException exc) {
+            throw exc.getXPathException();
+        }
         return UnmodifiableCollectionUtil.unmodifiableList(items, NodeInfo.class);
+    }
+
+    /**
+     * Creates a Saxon configuration whose queries cannot read files, URLs or environment
+     * variables, or call fn:transform, whose vendor options can write files and lift these
+     * limits, because queries come from config files that may not be trusted.
+     *
+     * @return Saxon configuration
+     */
+    public static Configuration createConfiguration() {
+        final Configuration configuration = Configuration.newConfiguration();
+        configuration.setConfigurationProperty(Feature.ALLOWED_PROTOCOLS, "");
+        configuration.setConfigurationProperty(Feature.ENVIRONMENT_VARIABLE_RESOLVER,
+                new NoEnvironmentVariables());
+        configuration.disableFunction(new StructuredQName("", NamespaceUri.FN, "transform"));
+        return configuration;
+    }
+
+    /**
+     * Hides all environment variables from queries.
+     */
+    private static final class NoEnvironmentVariables implements EnvironmentVariableResolver {
+
+        /**
+         * Creates a new {@code NoEnvironmentVariables} instance.
+         */
+        private NoEnvironmentVariables() {
+            // no code by default
+        }
+
+        @Override
+        public Set<String> getAvailableEnvironmentVariables() {
+            return Set.of();
+        }
+
+        @Override
+        public String getEnvironmentVariable(String name) {
+            return null;
+        }
+
     }
 
 }

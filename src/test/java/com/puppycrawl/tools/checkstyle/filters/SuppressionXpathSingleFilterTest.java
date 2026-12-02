@@ -393,6 +393,35 @@ public class SuppressionXpathSingleFilterTest
     }
 
     @Test
+    public void testQueryCannotReadFiles() throws Exception {
+        final String xpath = "//CLASS_DEF[unparsed-text('file:///' || ./IDENT/@text) = '']";
+        final SuppressionXpathSingleFilter filter =
+                createSuppressionXpathSingleFilter("InputSuppressionXpathSingleFilterComplexQuery",
+                        "Test", null, null, xpath);
+        final Violation violation =
+                new Violation(3, 0, TokenTypes.CLASS_DEF, "",
+                        "", null, null, "id19",
+                        getClass(), null);
+        final File file = new File(getPath("InputSuppressionXpathSingleFilterComplexQuery.java"));
+        final FileContents fileContents = new FileContents(new FileText(
+            file, StandardCharsets.UTF_8.name()));
+        final TreeWalkerAuditEvent ev = new TreeWalkerAuditEvent(fileContents,
+                "InputSuppressionXpathSingleFilterComplexQuery.java", violation,
+                JavaParser.parseFile(file, JavaParser.Options.WITHOUT_COMMENTS));
+        final IllegalStateException exc = getExpectedThrowable(
+                IllegalStateException.class,
+                () -> {
+                    filter.accept(ev);
+                });
+        assertWithMessage("Exception message does not match expected one")
+                .that(exc.getMessage())
+                .isEqualTo("Cannot initialize context and evaluate query: " + xpath);
+        assertWithMessage("Reading a file should be prohibited")
+                .that(exc.getCause().getMessage())
+                .contains("has been prohibited");
+    }
+
+    @Test
     public void testAllNullConfiguration() throws Exception {
         final String[] expected = {
             "19:1: " + getCheckMessage(MissingJavadocTypeCheck.class,
